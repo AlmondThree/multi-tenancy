@@ -1,8 +1,8 @@
 package com.multitenancy.systems.config;
 
 import com.multitenancy.systems.context.tenant.TenantContext;
-import com.multitenancy.systems.dto.api.CredentialsDB;
-import com.multitenancy.systems.dto.api.ListCredentialsResponse;
+import com.multitenancy.systems.dto.api.credentialsdb.CredentialsDB;
+import com.multitenancy.systems.dto.api.credentialsdb.ListCredentialsResponse;
 import com.multitenancy.systems.logging.TransactionLogListener;
 import org.hibernate.cfg.AvailableSettings;
 import org.hibernate.context.spi.CurrentTenantIdentifierResolver;
@@ -72,8 +72,8 @@ public class SharedJpaConfig {
                             .username(dbInfo.getUsername())
                             .password(dbInfo.getPassword())
                             .build();
-                    targetDataSources.put(dbInfo.getAppName(), ds);
-                    log.info("Complete sign Datasource: " + dbInfo.getDbName());
+                    targetDataSources.put(dbInfo.getId(), ds);
+                    log.info("Complete sign Datasource: " + dbInfo.getId() + " || " + dbInfo.getAppName()+" || " + dbInfo.getDbName());
                 }
             }
         } catch (Exception e) {

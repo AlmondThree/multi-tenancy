@@ -7,6 +7,7 @@ import com.multitenancy.systems.exceptions.DataNotFoundException;
 import com.multitenancy.systems.model.Tenants;
 import com.multitenancy.systems.repository.TenantRepository;
 import com.multitenancy.systems.specification.TenantSpecifications;
+import com.multitenancy.systems.subservices.tenant.AdminTenant;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -23,9 +24,10 @@ import java.util.Random;
 public class TenantsServices {
 
     private final TenantRepository tenantRepository;
+    private final AdminTenant adminTenant;
 
-
-    public TenantsServices(TenantRepository tenantRepository) {
+    public TenantsServices(TenantRepository tenantRepository, AdminTenant adminTenant) {
+        this.adminTenant = adminTenant;
         this.tenantRepository = tenantRepository;
     }
 
@@ -52,6 +54,8 @@ public class TenantsServices {
         tenant.setCreatedDate(LocalDateTime.now());
 
         tenantRepository.save(tenant);
+
+        adminTenant.CreateAdminTenant(paramId, request.getAdminAccount(), "Test12341!", request.getEmail());
 
         return new TenantResponse(true, "OK!", paramId);
 
