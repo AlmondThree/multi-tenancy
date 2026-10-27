@@ -1,7 +1,7 @@
-package com.multitenancy.systems.services.database;
+package com.multitenancy.systems.subservices.database;
 
-import com.multitenancy.systems.dto.api.ResponseTenantCredentialsDB;
-import com.multitenancy.systems.dto.api.TenantCredentialsDB;
+import com.multitenancy.systems.dto.api.credentialsdb.ResponseTenantCredentialsDB;
+import com.multitenancy.systems.dto.api.credentialsdb.TenantCredentialsDB;
 import com.multitenancy.systems.logging.TransactionLogListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,7 +10,6 @@ import org.springframework.http.*;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-
 
 @Service
 public class TenantCredentialsServices {

@@ -1,4 +1,4 @@
-package com.multitenancy.systems.dto.api;
+package com.multitenancy.systems.dto.api.credentialsdb;
 
 import lombok.Getter;
 import lombok.Setter;

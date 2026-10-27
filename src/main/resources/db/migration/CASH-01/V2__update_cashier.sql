@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS invoices_update (id BIGSERIAL PRIMARY KEY, amount NUMERIC, status VARCHAR(50));

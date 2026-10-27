@@ -4,9 +4,11 @@ import com.multitenancy.systems.dto.join.TenantByServices;
 import com.multitenancy.systems.dto.tenantservices.TenantServicesRequest;
 import com.multitenancy.systems.dto.join.ServicesByTenant;
 import com.multitenancy.systems.exceptions.BadRequestException;
-import com.multitenancy.systems.exceptions.DataNotFoundException;
+import com.multitenancy.systems.model.Services;
 import com.multitenancy.systems.model.TenantServices;
+import com.multitenancy.systems.repository.ServiceTraxifyRepository;
 import com.multitenancy.systems.repository.TenantServicesRepository;
+import com.multitenancy.systems.subservices.database.TenantProvisioningService;
 import com.multitenancy.systems.specification.TenantServicesSpecifications;
 import com.multitenancy.systems.util.format.DefaultResponseFormat;
 import org.springframework.data.domain.Page;
@@ -23,9 +25,13 @@ import java.util.UUID;
 @Service
 public class TenantServicesService {
     private final TenantServicesRepository tenantServicesRepository;
+    private final ServiceTraxifyRepository serviceTraxifyRepository;
+    private final TenantProvisioningService tenantProvisioningService;
 
-    public TenantServicesService(TenantServicesRepository tenantServicesRepository) {
+    public TenantServicesService(TenantServicesRepository tenantServicesRepository, ServiceTraxifyRepository serviceTraxifyRepository, TenantProvisioningService tenantProvisioningService) {
         this.tenantServicesRepository = tenantServicesRepository;
+        this.serviceTraxifyRepository = serviceTraxifyRepository;
+        this.tenantProvisioningService = tenantProvisioningService;
     }
 
     public DefaultResponseFormat createTenantServices(TenantServicesRequest request, String userId) {
@@ -50,6 +56,10 @@ public class TenantServicesService {
         }
 
         tenantServicesRepository.save(data);
+
+        Services services = serviceTraxifyRepository.getReferenceById(request.getServiceId());
+
+        tenantProvisioningService.provisionNewTenantSchemaByServiceName(request.getTenantId(), services.getCode());
 
         return new DefaultResponseFormat(
                 true,
