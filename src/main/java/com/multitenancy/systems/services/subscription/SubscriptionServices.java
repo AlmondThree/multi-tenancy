@@ -2,10 +2,11 @@ package com.multitenancy.systems.services.subscription;
 
 import com.multitenancy.systems.dto.subscription.SubscriptionRequest;
 import com.multitenancy.systems.exceptions.BadRequestException;
-import com.multitenancy.systems.exceptions.DataNotFoundException;
 import com.multitenancy.systems.model.Subscription;
+import com.multitenancy.systems.repository.PricingMethodsRepository;
 import com.multitenancy.systems.repository.SubscriptionRepository;
 import com.multitenancy.systems.specification.SubscriptionSpecifications;
+import com.multitenancy.systems.util.date.DateTransform;
 import com.multitenancy.systems.util.format.DefaultResponseFormat;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -36,6 +37,11 @@ public class SubscriptionServices {
         );
 
         data.setCreatedDate(LocalDateTime.now());
+
+        if(data.getNextPayment() == null) {
+            DateTransform dateTransform = new DateTransform();
+            data.setNextPayment(dateTransform.addHour(1L));
+        }
 
         subscriptionRepository.save(data);
 

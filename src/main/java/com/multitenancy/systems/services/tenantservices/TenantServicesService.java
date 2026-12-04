@@ -41,7 +41,7 @@ public class TenantServicesService {
                 id,
                 request.getTenantId(),
                 request.getServiceId(),
-                LocalDateTime.now().plusMonths(1),
+                request.getExpiredDate(),
                 request.getIsActive(),
                 request.getCreatedDate(),
                 userId,
