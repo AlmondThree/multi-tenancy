@@ -100,4 +100,8 @@ public class SubscriptionServices {
         return subscriptionRepository.findById(id);
     }
 
+    public void updateExpiredDate () {
+        subscriptionRepository.updateExpired();
+    }
+
 }
